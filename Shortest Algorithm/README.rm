@@ -1,0 +1,44 @@
+Problem: The Most Profitable Route
+
+A merchant wants to travel from city A to city B.
+- The kingdom consists of N cities connected by bidirectional roads.
+- Each road between two cities has:
+  - a distance (the kilometers traveled),
+  - a profit (the value of goods that can be traded when using this road).
+
+The merchant wants to maximize his total profit while respecting a constraint:
+he cannot travel more than K kilometers in total.
+
+Input
+- N (number of cities), M (number of roads), K (maximum distance allowed).
+- Each of the next M lines describes a road:
+  u v d p
+  where u and v are the connected cities, d is the distance of the road, and p is the profit obtained.
+
+- The cities are numbered from 1 to N.
+- The merchant starts in city 1 and must finish in city N.
+
+Output
+- The maximum profit the merchant can obtain by traveling from city 1 to city N with at most K kilometers.
+- If no path is possible, print IMPOSSIBLE.
+
+Example
+Input:
+4 5 10
+1 2 4 6
+2 3 5 4
+1 3 8 12
+3 4 3 5
+2 4 6 7
+
+Output:
+13
+
+Explanation: The path 1 → 2 → 3 → 4 has a distance of 4+5+3 = 12, which exceeds K=10, so it is invalid.
+The path 1 → 2 → 4 = 4+6=10 is valid and yields a profit of 6+7=13.
+The path 1 → 3 → 4 = 8+3=11 exceeds K.
+The optimal path is 1 → 2 → 4 with profit = 13.
+
+Difficulty
+This problem is a mix of shortest path (Dijkstra) and knapsack, since you must optimize profit under a distance constraint.
+A good solution would require dynamic programming on graphs or a modified Dijkstra that considers the K constraint.
